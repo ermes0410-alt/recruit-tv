@@ -13,14 +13,27 @@ iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;pointer-event
 #hint small{display:block;font-size:19px;font-weight:400;color:#93A3B4}
 .full{cursor:none}
 .full #hint{display:none}
+/* 채용설명회 발표자료: 일정 화면 위에 겹쳐 띄웁니다 */
+#deck{visibility:hidden;opacity:0;-webkit-transition:opacity .6s,visibility .6s;transition:opacity .6s,visibility .6s;z-index:5;background:#0B1118}
+.deck #deck{visibility:visible;opacity:1}
+#dk{position:fixed;left:50%;bottom:5%;transform:translateX(-50%);-webkit-transform:translateX(-50%);z-index:10;
+  background:rgba(20,29,39,.94);color:#E8EEF4;border:2px solid #5B8CFF;border-radius:14px;padding:14px 28px;
+  font:600 24px/1.4 Pretendard,"Malgun Gothic",sans-serif;white-space:nowrap;opacity:0;visibility:hidden;
+  -webkit-transition:opacity .5s,visibility .5s;transition:opacity .5s,visibility .5s}
+#dk.on{opacity:1;visibility:visible}
+#dk b{border:2px solid #5A6A7A;border-radius:8px;padding:0 10px;margin:0 4px}
 </style>
 </head>
 <body>
 <!-- 바깥 화면은 전체화면만 담당하고, 일정 화면(board.html)은 안쪽에서 30분마다 새로고침됩니다.
-     안쪽만 새로고침되므로 전체화면이 풀리지 않습니다. -->
+     안쪽만 새로고침되므로 전체화면이 풀리지 않습니다.
+     리모컨 ▼(아래) 또는 파란 버튼을 누르면 채용설명회 발표자료(deck.html)가 겹쳐 열리고,
+     ◀ ▶ 로 넘기며, ▲(위) 또는 파란 버튼으로 일정 화면에 돌아옵니다. -->
 <iframe id="board" tabindex="-1" title="채용일정"></iframe>
+<iframe id="deck" tabindex="-1" title="채용설명회 발표자료"></iframe>
 <script>document.getElementById('board').src='board.html?v='+Date.now();</script>
 <div id="hint">리모컨 <b>확인(OK)</b> 버튼을 누르면 전체화면으로 바뀝니다<small>안 되면 TV 브라우저 메뉴의 '전체화면'을 이용하세요</small></div>
+<div id="dk"><b>◀</b><b>▶</b> 슬라이드 넘기기 &nbsp;·&nbsp; <b>▲</b> 채용일정으로 돌아가기</div>
 <script>
 var root = document.documentElement;
 function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -32,12 +45,53 @@ function goFull(){
 function sync(){ document.body.className = isFull() ? 'full' : ''; }
 document.addEventListener('fullscreenchange', sync);
 document.addEventListener('webkitfullscreenchange', sync);
+
+/* ===== 채용설명회 발표자료 보기 ===== */
+var deckEl = document.getElementById('deck'), dk = document.getElementById('dk');
+var mode = 'board', deckIdle = null, dkTimer = null;
+var DECK_IDLE_MS = 15*60*1000;   // 발표자료를 15분간 넘기지 않으면 일정 화면으로 자동 복귀
+function deckApi(){ try { return deckEl.contentWindow.__deck || null; } catch(e){ return null; } }
+function toast(){ dk.className='on'; clearTimeout(dkTimer); dkTimer=setTimeout(function(){ dk.className=''; }, 6000); }
+function idleReset(){ clearTimeout(deckIdle); if (mode==='deck') deckIdle=setTimeout(function(){ closeDeck(true); }, DECK_IDLE_MS); }
+function openDeck(){
+  if (!deckEl.getAttribute('src')) deckEl.src = 'deck.html?v='+Date.now();
+  mode='deck'; root.className='deck'; document.getElementById('hint').style.display='none'; toast(); idleReset();
+}
+function closeDeck(toStart){
+  mode='board'; root.className=''; dk.className=''; clearTimeout(deckIdle);
+  if (toStart){ var d=deckApi(); if (d) d.go(0); }
+  wake();
+}
+deckEl.addEventListener('load', function(){
+  // 발표자료 자체의 버튼·안내는 TV에선 숨기고, 리모컨 입력이 바깥 화면으로 오도록 포커스를 되돌립니다.
+  try { var s=deckEl.contentDocument.createElement('style');
+    s.textContent='#ui,#hint{display:none!important}';
+    deckEl.contentDocument.head.appendChild(s); } catch(e){}
+  try { window.focus(); } catch(e){}
+});
+
 document.addEventListener('keydown', function(e){
   var k = e.key || '', c = e.keyCode;
-  if (k === 'Enter' || k === ' ' || c === 13 || c === 32 || c === 415) goFull();
+  var ok = (k === 'Enter' || k === ' ' || c === 13 || c === 32 || c === 415);
+  if (ok) goFull();
+  if (mode === 'deck'){
+    var d = deckApi(); idleReset();
+    if (c===38 || c===27 || c===8 || c===461 || c===10009 || c===406 || k==='ArrowUp' || k==='Escape'){ closeDeck(false); e.preventDefault(); return; }
+    if (!d) return;
+    if (ok || c===39 || c===34 || c===417 || k==='ArrowRight' || k==='PageDown'){ d.next(); e.preventDefault(); }
+    else if (c===37 || c===33 || c===412 || k==='ArrowLeft' || k==='PageUp'){ d.prev(); e.preventDefault(); }
+    else if (c===36 || k==='Home'){ d.go(0); e.preventDefault(); }
+    else if (c===35 || k==='End'){ d.go(d.n-1); e.preventDefault(); }
+    else if (c===40 || k==='ArrowDown') toast();
+    return;
+  }
+  if (c===40 || c===406 || k==='ArrowDown'){ openDeck(); e.preventDefault(); return; }
   wake();
 });
-document.addEventListener('click', function(){ goFull(); wake(); });
+document.addEventListener('click', function(){
+  goFull();
+  if (mode === 'deck'){ var d=deckApi(); if (d) d.next(); idleReset(); } else wake();
+});
 // 리모컨 입력을 안쪽 일정 화면에 전달(집중 보기 → 전체 일정)
 function wake(){ try { document.getElementById('board').contentWindow.postMessage('recruit-tv:wake','*'); } catch(e){} }
 // 안쪽 화면이 다시 읽힌 뒤에도 리모컨 입력이 바깥 화면으로 오도록 포커스를 되돌립니다.

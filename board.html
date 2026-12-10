@@ -328,7 +328,7 @@ function renderAll(){
   tracks.forEach(function(t){ if (t.promo) promo+=t.headcount; else total+=t.headcount; });
   var live=tracks.filter(function(t){ var s=status(t,T); return s.cur>=0 || s.next>=0; }).length;
   $('sub').textContent='진행 중인 전형 '+live+'건 · 채용예정 '+total.toLocaleString()+'명'+(promo?' · 승진예정 '+promo.toLocaleString()+'명':'');
-  $('foot').textContent='기준 데이터 '+UPDATED+' · 자동 새로고침';
+  $('foot').innerHTML='기준 데이터 '+UPDATED+' · 자동 새로고침 &nbsp;&nbsp;<span style="color:#93A3B4">리모컨 ▼ 채용설명회 발표자료</span>';
   renderCards(T); renderTimeline(T); renderAgenda(T); renderClash(T);
   lastDay=T;
 }
