@@ -50,7 +50,6 @@ document.addEventListener('webkitfullscreenchange', sync);
 var deckEl = document.getElementById('deck'), dk = document.getElementById('dk');
 var mode = 'board', deckIdle = null, dkTimer = null;
 var AUTO_MS = 20*1000, autoT = null;   // 발표자료는 20초마다 자동으로 다음 장(마지막 장 다음엔 처음으로)
-var DECK_IDLE_MS = 15*60*1000;   // 발표자료를 15분간 넘기지 않으면 일정 화면으로 자동 복귀
 function deckApi(){ try { return deckEl.contentWindow.__deck || null; } catch(e){ return null; } }
 function toast(){ dk.className='on'; clearTimeout(dkTimer); dkTimer=setTimeout(function(){ dk.className=''; }, 6000); }
 function autoStep(){
@@ -59,7 +58,7 @@ function autoStep(){
   if (d.cur>=d.n-1 && !left) d.go(0); else d.next();
 }
 function autoReset(){ clearInterval(autoT); if (mode==='deck') autoT=setInterval(autoStep, AUTO_MS); }
-function idleReset(){ autoReset(); clearTimeout(deckIdle); if (mode==='deck') deckIdle=setTimeout(function(){ closeDeck(true); }, DECK_IDLE_MS); }
+function idleReset(){ autoReset(); }   // 발표자료는 ▲를 누를 때까지 계속 돕니다(자동 복귀 없음)
 function openDeck(){
   if (!deckEl.getAttribute('src')) deckEl.src = 'deck.html?v='+Date.now();
   mode='deck'; root.className='deck'; document.getElementById('hint').style.display='none'; toast(); idleReset();
