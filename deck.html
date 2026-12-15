@@ -524,15 +524,15 @@ body.idle{cursor:none}
 .p9 .ccards{margin-top:34px}.p9 .ccard{padding:26px 22px 30px}.p9 .ccard{min-height:712px;box-sizing:border-box}.p9 .ccard .im{height:274px}.p9 .ccard h4{margin:38px 0 16px}.p9 .ccard h5{margin-bottom:24px}.p9 .ccard p{line-height:1.8}
 .p10 .ovf+.ovf{margin-top:48px!important}
 .p11 .rd{min-height:720px}.p11 .rd .im{height:270px}.p11 .rd h4{margin:28px 0 14px}
-.p12 .orgc,.p12 .regions{height:730px;box-sizing:border-box}.p12 .ceo{margin-top:72px}.p12 .aud{top:142px}
-.p12 .rmap{height:710px}.p12 .otbl td{height:84px}.p12 .otbl tr.sum td{height:100px}.p12 .opct{bottom:54px}
+.p12 .orgc,.p12 .regions{height:730px;box-sizing:border-box}.p12 .ceo{width:160px;height:150px;margin-top:58px;font-size:38px;text-indent:10px}.p12 .aud{width:124px;height:124px;right:34px;top:101px;box-sizing:border-box}.p12 .divs{margin-top:104px}.p12 .dv{height:146px;box-sizing:border-box}.p12 .divs::after{content:"";position:absolute;left:50%;top:-96px;width:2px;height:66px;background:#8fa9d6}.p12 .subd{margin-top:38px}.p12 .subd span{position:relative}.p12 .subd span:first-child::before{content:"";position:absolute;left:50%;top:-38px;width:2px;height:38px;background:#8fa9d6}
+.p12 .rmap{height:710px}.p12 .otbl td{height:90px}.p12 .otbl tr.sum td{height:104px;position:relative}.p12 .otot{left:50%;margin-left:-60px;top:calc(100% - 10px);bottom:auto;width:120px;height:120px;font-size:30px;color:#fff;z-index:2}.p12 .opct{left:50%;right:auto;width:220px;margin-left:-110px;top:calc(100% + 8px);bottom:auto;font-size:42px;line-height:1.1;text-align:center}.p12 .opct i{display:block;font-style:normal;font-size:24px;line-height:1.1}
 .band{top:374px}
 .p16 .lcol,.p23 .lcol{height:730px;display:flex;flex-direction:column}
 .p16 .ovw,.p23 .ovw{margin-top:30px;padding-top:34px}.p16 .ovw .r,.p23 .ovw .r{padding:20px 0}
 .p16 .stp,.p23 .stp{flex:1;margin:44px 0 0 8px}
 .p16 .sp,.p23 .sp{display:flex;flex-direction:column;align-items:center;justify-content:center}.p16 .sp h4,.p23 .sp h4{align-self:stretch;margin:20px 0 16px;padding-bottom:16px}
 .p16 .ref,.p23 .ref{height:730px!important;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
-.p16 .ref .g{align-self:flex-start;margin-bottom:22px}.p16 .ref p{line-height:1.75}.p16 .ref p+.g{margin-top:64px!important}
+.p16 .ref{padding:54px 40px 0}.p16 .ref .sec{flex:1;display:flex;flex-direction:column;justify-content:center}.p16 .ref .sec+.sec{border-top:1.5px dotted #a9b4c7}.p16 .ref .g{align-self:flex-start;margin:0 0 22px!important}.p16 .ref p{line-height:1.8;font-size:27px}
 .p23 .ref hr{margin:34px 0!important}
 .p17 .mainR,.p21 .mainR,.p24 .mainR{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
 .p17 .hr{margin:54px 0;width:100%}.p17 .subq{margin-top:26px;line-height:1.9}
@@ -906,10 +906,8 @@ body.idle{cursor:none}
     <tr><td class="rk">원자력</td><td class="cnt">56</td><td class="c4 cnt">42</td></tr>
     <tr><td class="rk">발전</td><td class="cnt">48</td><td class="c4 cnt">29</td></tr>
     <tr><td class="rk">기타</td><td class="cnt">52</td><td class="cnt">210</td><td class="c4 cnt">482</td></tr>
-    <tr class="sum"><td class="rk" style="background:#3a3d44">합계</td><td class="cnt">7</td><td class="cnt">386</td><td class="cnt">1,124</td><td class="cnt">3,731</td><td class="c4 cnt" style="color:#ffd400">12,213</td><td class="cnt">3,091</td><td class="cnt">2,186</td></tr>
+    <tr class="sum"><td class="rk" style="background:#3a3d44" data-x="1">합계<div class="otot"><span class="cnt">22,738</span></div></td><td class="cnt">7</td><td class="cnt">386</td><td class="cnt">1,124</td><td class="cnt">3,731</td><td class="c4" style="color:#ffd400"><span class="cnt">12,213</span><div class="opct"><i>▲</i><span class="cnt">53.71</span>%</div></td><td class="cnt">3,091</td><td class="cnt">2,186</td></tr>
    </table>
-   <div class="otot"><span class="cnt">22,738</span></div>
-   <div class="opct">▲ <span class="cnt">53.71</span>%</div>
   </div>
  </div>
 </section>
@@ -981,11 +979,11 @@ body.idle{cursor:none}
    </div>
   </div>
   <div class="ref a r" style="--d:.7s;position:absolute;right:0;top:130px;width:700px;height:640px"><div class="t">참고 사항</div>
-   <div class="g">채용 수준</div>
+   <div class="sec"><div class="g">채용 수준</div>
    <p>“ 대학졸업 수준 ”은 입사 후 처우수준을 의미하며<br><b>학력과 관계없이 지원 가능</b><br><small>(고졸, 대학 재학생도 지원 가능)</small></p>
-   <div class="g" style="margin-top:34px">근무지</div>
+   </div><div class="sec"><div class="g">근무지</div>
    <p><span class="hl">전국권 :</span> &nbsp;본사 및 전국 사업소</p>
-   <p style="margin-top:12px"><span class="hl">지역전문사원 :</span> &nbsp;해당 지역 또는 본사 <small>(승진 시 이동 가능)</small></p>
+   <p style="margin-top:12px"><span class="hl">지역전문사원 :</span> &nbsp;해당 지역 또는 본사 <small>(승진 시 이동 가능)</small></p></div>
   </div>
  </div>
 </section>
