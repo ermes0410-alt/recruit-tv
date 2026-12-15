@@ -154,7 +154,7 @@ body.idle{cursor:none}
 .perf-h h3 em{font-style:normal;font-size:64px;color:var(--blue);background:linear-gradient(90deg,#1d5fd8,#37d0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pcards{display:grid;gap:22px;margin-top:24px}
 .pc{overflow:hidden;display:flex;flex-direction:column}
-.pc .ph{line-height:34px;background:linear-gradient(90deg,#0d2b63,#1a4a9c);color:#fff;font-size:28px;font-weight:700;text-align:center;padding:14px 10px;letter-spacing:-.5px}
+.pc .ph{height:62px;box-sizing:border-box;flex:none;line-height:34px;background:linear-gradient(90deg,#0d2b63,#1a4a9c);color:#fff;font-size:28px;font-weight:700;text-align:center;padding:14px 10px;letter-spacing:-.5px}
 .pc .pb{flex:1;padding:22px 26px;display:flex;align-items:center;justify-content:center;gap:18px}
 .minibars{display:flex;align-items:flex-end;gap:16px;height:170px}
 .mb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:62px}
@@ -541,6 +541,7 @@ body.idle{cursor:none}
 .p24 .hr{margin:38px 0!important;width:100%}.p24 td>div[style*="grid"]{min-height:62px}.p24 td>div[style*="grid"]>span{display:flex;align-items:center;justify-content:center}
 .p25 .goal{top:210px!important}
 .p26 .qa-l{display:flex;flex-direction:column;justify-content:center;gap:40px;box-sizing:border-box}.p26 .qr{margin:0}.p26 .mon{left:480px;top:108px}.p26 .phone{top:109px}
+.p3 .pc>.pb>.kv{height:172px;display:flex;flex-direction:column}.p3 .pc>.pb>.kv .row{flex:1;align-items:center;line-height:1.15}.p3 .pc>.pb>.kv .row>*{white-space:nowrap}.p3 .pcards{grid-template-columns:456px 284px 300px 1fr 352px!important}.p3 .pc:last-child .pb{padding:22px 16px}.p3 .pc>.pb>.kv small{font-size:17px;font-weight:600}.p3 .pc>.pb>.pill{margin-bottom:6px}
 </style>
 </head>
 <body class="ui">
@@ -656,7 +657,7 @@ body.idle{cursor:none}
    <div class="card pc"><div class="ph">요금 수준 <small style="font-size:18px">(원/kwh)</small></div><div class="pb" style="flex-direction:column;gap:6px"><span class="pill" style="font-size:20px">’25, 가정용 기준</span>
     <div class="kv" style="font-size:23px"><div class="row"><span style="min-width:80px">Kepco</span><b style="color:#1d5fd8">약 <span class="cnt">120</span>원대</b></div><div class="row"><span style="min-width:80px">미국</span><b>약 250원대</b></div><div class="row"><span style="min-width:80px">일본</span><b>약 330원대</b></div><div class="row"><span style="min-width:80px">독일</span><b>약 560원대</b></div></div></div></div>
    <div class="card pc"><div class="ph">1인당 전력판매량</div><div class="pb" style="flex-direction:column;gap:6px"><span class="pill" style="font-size:20px">’23 기준</span>
-    <div class="kv" style="font-size:23px"><div class="row"><span style="min-width:100px">KEPCO</span><b style="color:#1d5fd8">22~24 GWh</b></div><div class="row"><span style="min-width:100px">프랑스<br><small>(EDF)</small></span><b>3~5 GWh</b></div><div class="row"><span style="min-width:100px">이탈리아<br><small>(ENEL)</small></span><b>4 GWh</b></div></div></div></div>
+    <div class="kv" style="font-size:23px"><div class="row"><span style="min-width:148px">KEPCO</span><b style="color:#1d5fd8">22~24 GWh</b></div><div class="row"><span style="min-width:148px">프랑스 <small>(EDF)</small></span><b>3~5 GWh</b></div><div class="row"><span style="min-width:148px">이탈리아 <small>(ENEL)</small></span><b>4 GWh</b></div></div></div></div>
   </div>
  </div>
 </section>
